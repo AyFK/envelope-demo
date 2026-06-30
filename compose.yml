@@ -1,0 +1,16 @@
+services:
+  rust:
+    image: envelope-demo-rust:0.0.0
+    command: --port=9001 --clients=2
+
+  python-1:
+    image: envelope-demo-python:0.0.0
+    command: --port=9001 --host=rust
+    depends_on:
+        - rust
+
+  python-2:
+    image: envelope-demo-python:0.0.0
+    command: --port=9001 --host=rust
+    depends_on:
+        - rust
